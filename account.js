@@ -1,5 +1,5 @@
 // The Color Code — sign up, log in, forgot password, reset password, and "My palettes".
-import { accountsOn, supabase, currentUser, isTeam, esc } from './supabase-client.js';
+import { accountsOn, supabase, loadError, currentUser, isTeam, esc } from './supabase-client.js';
 import { visitorId, firstTag } from './track.js';
 
 var root = document.querySelector('[data-account]');
@@ -120,6 +120,13 @@ async function resetPage() {
 }
 
 var off = '<p class="eyebrow">My Account</p><h1 class="page-title">Accounts are coming soon</h1><p class="lede">For now your quiz result is kept on your phone.</p><p style="margin-top:18px;"><a class="btn-primary" href="start-your-analysis.html">Take the quiz</a></p>';
+// Accounts are set up but couldn't start on this device: say so, with the reason, instead of "coming soon".
+if (accountsOn && !supabase) {
+  off = '<p class="eyebrow">My Account</p><h1 class="page-title">Accounts couldn\'t load</h1>' +
+    '<p class="lede">Something on this phone or network stopped the account page from starting. Please try again, or try another network or browser.</p>' +
+    '<p style="margin-top:18px;"><button class="btn-primary" type="button" onclick="location.reload()">Try again</button></p>' +
+    '<p class="form-note" style="margin-top:18px;">Details for our team: ' + esc(loadError) + ' · ' + esc(navigator.userAgent) + '</p>';
+}
 if (root) {
   if (!accountsOn || !supabase) root.innerHTML = off;
   else {
