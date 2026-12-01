@@ -1,20 +1,83 @@
 {
   "venture": "The Color Code",
-  "team": "PLACEHOLDER — ask Whitney for our course team name",
-  "section": "PLACEHOLDER — ask Whitney for our course section number",
-  "updated": "2026-10-27",
+  "team": "Green Team",
+  "section": "2",
+  "updated": "2026-12-01",
   "goal": "to help people find their personal color palette through an AI-powered analysis, and grow it from a one-time quiz into a product people come back to for ongoing styling",
-  "note": "Nothing has moved yet — this is our first entry in this format. Today we connected our live Supabase project, deployed our own usage tracker, and ran one real end-to-end test (a sign-up and a completed quiz) to prove the whole pipeline works end to end. Starting with our daily collection rota, this note will report real movement from here forward.",
+  "note": "Since Oct 27: our viral video reached 1,154 views and our AI videos 314, and we have 68 followers (48 Instagram, 20 TikTok). We opened the site to Google on Nov 12 and it has had 400 page views. The email sign-up went live on Nov 16 and 5 real people have joined. About 15 people messaged us wanting to sign up, but accounts didn't load for many of them, so only 4 real users finished the quiz. Next: fix sign-up, then our first chapter color night. Accounts reached (our Reach KPI) has not been re-read from Instagram Insights and TikTok Analytics since Oct 27, so views and followers are shown alongside it.",
   "kpis": [
     {
       "name": "Awareness — reach",
       "stage": "awareness",
-      "source": "Instagram Insights (Accounts reached) + TikTok Analytics (Reach), cumulative since launch — ceo/analytics/data/YYYY-MM-DD-instagram.png, YYYY-MM-DD-tiktok.png",
+      "source": "Instagram Insights (Accounts reached) + TikTok Analytics (Reach), cumulative since launch",
       "unit": "accounts reached",
       "target": 1282,
       "target_date": "2026-12-04",
       "decision": "If behind the pace needed to hit the target by Dec 4, Joely/Sofia escalate direct Panhellenic/outreach-node contact instead of waiting on organic social. If reach climbs but Interest doesn't move with it, reach isn't the bottleneck and we stop over-investing in it.",
       "series": []
+    },
+    {
+      "name": "Awareness — video views",
+      "stage": "awareness",
+      "source": "Instagram and TikTok post views: viral video (posted Sept 22) 1,154 + AI videos (posted Oct 20) 314",
+      "unit": "views",
+      "target": null,
+      "target_date": null,
+      "decision": "Views show which content travels; the viral video did almost four times what the AI videos did, so our next posts follow its format.",
+      "series": [
+        { "date": "2026-12-01", "value": 1468 }
+      ]
+    },
+    {
+      "name": "Awareness — followers",
+      "stage": "awareness",
+      "source": "Instagram @thecolorcode.collective (48) + TikTok @thecolorcode_ (20) follower counts",
+      "unit": "followers",
+      "target": null,
+      "target_date": null,
+      "decision": "Instagram earns the most followers per hour of our time (48 for about an hour a week), so it stays our first social channel.",
+      "series": [
+        { "date": "2026-12-01", "value": 68 }
+      ]
+    },
+    {
+      "name": "Interest — site page views",
+      "stage": "interest",
+      "source": "Cloudflare Web Analytics, total page views; the Oct 27 reading was our own QA tests",
+      "unit": "page views",
+      "target": null,
+      "target_date": null,
+      "decision": "We opened the site to Google on Nov 12 and added a Pricing page and three guides; if page views stall, we write the next guide page.",
+      "series": [
+        { "date": "2026-10-27", "value": 2 },
+        { "date": "2026-12-01", "value": 400 }
+      ]
+    },
+    {
+      "name": "Action — quizzes completed",
+      "stage": "action",
+      "source": "Our usage tracker in Supabase (intake_completed events), real users only, team and friends' tests left out",
+      "unit": "completed quizzes",
+      "target": 1600,
+      "target_date": "2027-04-30",
+      "decision": "About 15 people tried to sign up but only 4 finished because accounts didn't load, so fixing sign-up comes before any new marketing.",
+      "series": [
+        { "date": "2026-10-27", "value": 0 },
+        { "date": "2026-12-01", "value": 4 }
+      ]
+    },
+    {
+      "name": "Relationship — email list",
+      "stage": "relationship",
+      "source": "Our customers table in Supabase: people who agreed to email, test customers left out",
+      "unit": "people",
+      "target": 1120,
+      "target_date": "2027-04-30",
+      "decision": "The sign-up form went live Nov 16; we added an opt-in text option, and the first real email goes out once we pick our email tool.",
+      "series": [
+        { "date": "2026-10-27", "value": 0 },
+        { "date": "2026-12-01", "value": 5 }
+      ]
     }
   ]
 }
