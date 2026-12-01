@@ -3,6 +3,8 @@ import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js';
 
 export var accountsOn = /^https:\/\//.test(SUPABASE_URL) && SUPABASE_ANON_KEY.length > 20;
 export var supabase = null;
+// Why accounts couldn't start on this device, shown on the account page instead of "coming soon".
+export var loadError = '';
 
 if (accountsOn) {
   try {
@@ -12,6 +14,7 @@ if (accountsOn) {
     supabase = mod.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
   } catch (e) {
     console.error('Could not load Supabase', e);
+    loadError = (e && (e.name ? e.name + ': ' : '') + (e.message || String(e))) || 'unknown error';
   }
 }
 
