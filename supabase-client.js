@@ -6,7 +6,9 @@ export var supabase = null;
 
 if (accountsOn) {
   try {
-    var mod = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+    // Served from our own site (vendor/supabase.js), so school Wi-Fi or content blockers
+    // that block outside code servers can't switch accounts off.
+    var mod = await import('./vendor/supabase.js');
     supabase = mod.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
   } catch (e) {
     console.error('Could not load Supabase', e);
